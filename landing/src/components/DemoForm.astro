@@ -1,0 +1,184 @@
+---
+import Logo from "./Logo.astro";
+import Icon from "./Icon.astro";
+---
+
+<section id="demo" class="slide slide--demo" aria-label="Solicita una demo">
+  <div class="wrap demo">
+    <div class="demo__copy">
+      <h2 class="h-section">Solicita una demo.</h2>
+      <p class="lead muted">
+        Cuéntanos de tu operación y te mostramos FariFace funcionando con turnos
+        como los tuyos.
+      </p>
+      <ul class="demo__points">
+        <li><Icon name="scan-face" size={20} /> Registro facial en vivo</li>
+        <li><Icon name="grid" size={20} /> Recorrido por el panel de administración</li>
+        <li><Icon name="file" size={20} /> Tus dudas de cumplimiento, resueltas</li>
+      </ul>
+    </div>
+
+    <form class="demo__form" novalidate>
+      <div class="field">
+        <label for="f-nombre">Nombre</label>
+        <input id="f-nombre" name="nombre" type="text" placeholder="Tu nombre" autocomplete="name" required />
+      </div>
+      <div class="field">
+        <label for="f-empresa">Empresa</label>
+        <input id="f-empresa" name="empresa" type="text" placeholder="Nombre de tu empresa" autocomplete="organization" required />
+      </div>
+      <div class="field">
+        <label for="f-correo">Correo de trabajo</label>
+        <input id="f-correo" name="correo" type="email" placeholder="nombre@empresa.com" autocomplete="email" required />
+      </div>
+      <div class="field">
+        <label for="f-equipo">¿Cuántos colaboradores?</label>
+        <select id="f-equipo" name="equipo" required>
+          <option value="" selected disabled>Selecciona un rango</option>
+          <option value="1-20">1 a 20</option>
+          <option value="21-100">21 a 100</option>
+          <option value="101-500">101 a 500</option>
+          <option value="500+">Más de 500</option>
+        </select>
+      </div>
+      <button class="btn btn--primary demo__submit" type="submit">
+        Agendar demo
+        <Icon name="arrow-right" size={19} />
+      </button>
+      <p class="demo__note muted">Te contactaremos para coordinar una demostración en línea.</p>
+
+      <div class="demo__success" hidden>
+        <span class="demo__success__icon"><Icon name="check" size={22} /></span>
+        <h3>¡Listo! Recibimos tu solicitud.</h3>
+        <p class="muted">Te contactaremos para coordinar tu demo. Gracias por tu interés.</p>
+      </div>
+    </form>
+  </div>
+
+  <footer class="wrap site-footer">
+    <div class="site-footer__brand">
+      <Logo size={34} />
+      <span class="muted">Tiempo claro · Registro digital de jornadas con reconocimiento facial.</span>
+    </div>
+    <small class="muted num">© 2026 Fariface</small>
+  </footer>
+</section>
+
+<style>
+  .demo {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(40px, 7vw, 96px);
+    align-items: center;
+  }
+
+  .demo__copy .lead {
+    margin-top: 18px;
+  }
+
+  .demo__points {
+    list-style: none;
+    margin: 30px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 14px;
+  }
+
+  .demo__points li {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    font-weight: 800;
+  }
+
+  .demo__points svg {
+    color: var(--green-text);
+    flex: none;
+  }
+
+  .demo__form {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-card);
+    padding: clamp(26px, 3vw, 40px);
+    display: grid;
+    gap: 18px;
+    position: relative;
+  }
+
+  .demo__submit {
+    justify-content: center;
+    margin-top: 6px;
+    width: 100%;
+  }
+
+  .demo__note {
+    font-size: 0.88rem;
+    text-align: center;
+  }
+
+  .field input:invalid:not(:placeholder-shown),
+  .field select:invalid {
+    border-color: var(--red);
+  }
+
+  .demo__success {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-xl);
+    background: var(--card);
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    text-align: center;
+    gap: 10px;
+    padding: 30px;
+  }
+
+  .demo__success__icon {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 999px;
+    background: var(--green-pale);
+    color: var(--green-text);
+    margin-bottom: 6px;
+  }
+
+  .site-footer {
+    margin-top: clamp(56px, 9vh, 110px);
+    padding-top: 26px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+
+  .site-footer__brand {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+
+  @media (max-width: 900px) {
+    .demo {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>(".demo__form");
+  const success = form?.querySelector<HTMLElement>(".demo__success");
+
+  form?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+    if (success) success.hidden = false;
+  });
+</script>

@@ -1,0 +1,571 @@
+---
+import Icon from "./Icon.astro";
+---
+
+<section id="panel" class="slide slide--panel" aria-label="Panel de administración">
+  <div class="wrap">
+    <div class="panel-head">
+      <div class="panel-head__copy">
+        <h2 class="h-section">Todo el tiempo de tu equipo, en orden.</h2>
+        <p class="lead muted">
+          Este es el panel que verás cada mañana: asistencia del día, carga semanal
+          y riesgos de cumplimiento, antes de que lleguen al cierre de nómina.
+        </p>
+      </div>
+      <span class="chip">Vista de demostración · datos de ejemplo</span>
+    </div>
+
+    <div class="dashboard">
+      <aside class="dash-side">
+        <div class="dash-brand">
+          <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+            <rect width="34" height="34" rx="10" fill="var(--green)"></rect>
+            <rect x="9" y="9" width="4.4" height="16" rx="2.2" fill="var(--ink)"></rect>
+            <rect x="14.8" y="12" width="4.4" height="13" rx="2.2" fill="var(--ink)"></rect>
+            <rect x="20.6" y="8" width="4.4" height="17" rx="2.2" fill="var(--ink)"></rect>
+          </svg>
+          <div class="dash-brand__text">
+            <strong>FariFace</strong>
+            <span>Tiempo claro</span>
+          </div>
+        </div>
+
+        <nav class="dash-nav" aria-label="Módulos del panel">
+          <span class="dash-nav__item dash-nav__item--active">
+            <Icon name="grid" size={18} /> Resumen
+          </span>
+          <span class="dash-nav__item"><Icon name="users" size={18} /> Personas</span>
+          <span class="dash-nav__item">
+            <Icon name="calendar-check" size={18} /> Asistencia
+            <span class="dash-badge num">4</span>
+          </span>
+          <span class="dash-nav__item"><Icon name="shifts" size={18} /> Turnos</span>
+          <span class="dash-nav__item">
+            <Icon name="clock-plus" size={18} /> Tiempo extra
+            <span class="dash-badge num">3</span>
+          </span>
+          <span class="dash-nav__item"><Icon name="alert" size={18} /> Incidencias</span>
+          <span class="dash-nav__item"><Icon name="chart" size={18} /> Reportes</span>
+        </nav>
+
+        <div class="dash-callout">
+          <span class="dash-callout__year num">2026</span>
+          <strong class="dash-callout__hours num">48 h semanales</strong>
+          <p>El límite baja a 46 h el 1 de enero de 2027.</p>
+          <span class="dash-callout__link">Ver línea base legal</span>
+        </div>
+
+        <span class="dash-nav__item dash-nav__item--bottom">
+          <Icon name="gear" size={18} /> Configuración
+        </span>
+      </aside>
+
+      <div class="dash-main">
+        <div class="dash-top">
+          <div class="dash-top__title">
+            <span class="dash-label">Operación semanal</span>
+            <strong>Resumen</strong>
+          </div>
+          <div class="dash-top__tools">
+            <span class="dash-search">
+              <Icon name="search" size={16} />
+              Buscar persona…
+            </span>
+            <span class="dash-profile">
+              <span class="dash-profile__avatar num" aria-hidden="true">O</span>
+              <span class="dash-profile__who">
+                <strong>Oscar</strong>
+                <small>Administrador</small>
+              </span>
+            </span>
+          </div>
+        </div>
+
+        <div class="dash-week">
+          <div>
+            <span class="dash-label">Semana actual</span>
+            <span class="dash-week__range num"><Icon name="calendar-check" size={15} /> 9–15 dic 2026</span>
+          </div>
+          <span class="dash-btn"><Icon name="plus" size={15} /> Registrar evento</span>
+        </div>
+
+        <div class="dash-metrics">
+          <div class="metric">
+            <span class="metric__tile"><Icon name="users" size={20} /></span>
+            <span class="metric__label">Personal activo</span>
+            <span class="metric__value num">128</span>
+          </div>
+          <div class="metric">
+            <span class="metric__tile"><Icon name="calendar-check" size={20} /></span>
+            <span class="metric__label">Presentes hoy</span>
+            <span class="metric__value num">116<small>/128</small></span>
+          </div>
+          <div class="metric">
+            <span class="metric__tile"><Icon name="clock" size={20} /></span>
+            <span class="metric__label">Horas esta semana</span>
+            <span class="metric__value num">4,932</span>
+            <small class="metric__note num">Promedio de 38.5 h por persona</small>
+          </div>
+          <div class="metric">
+            <span class="metric__tile metric__tile--alert"><Icon name="alert" size={20} /></span>
+            <span class="metric__label">Alertas de jornada</span>
+            <span class="metric__value num">7</span>
+          </div>
+        </div>
+
+        <div class="dash-analytics">
+          <div class="dash-card">
+            <div class="dash-card__head">
+              <strong>Horas registradas</strong>
+              <span class="muted num">por día</span>
+            </div>
+            <div class="bars" role="img" aria-label="Gráfica de horas registradas por día, de lunes a domingo">
+              <div class="bar-col"><span class="bar num" style="--h: 52"></span><small>L</small></div>
+              <div class="bar-col"><span class="bar num" style="--h: 64"></span><small>M</small></div>
+              <div class="bar-col"><span class="bar bar--sel num" style="--h: 86"></span><small>X</small></div>
+              <div class="bar-col"><span class="bar num" style="--h: 58"></span><small>J</small></div>
+              <div class="bar-col"><span class="bar num" style="--h: 70"></span><small>V</small></div>
+              <div class="bar-col"><span class="bar num" style="--h: 18"></span><small>S</small></div>
+              <div class="bar-col"><span class="bar num" style="--h: 8"></span><small>D</small></div>
+            </div>
+          </div>
+
+          <div class="dash-card">
+            <div class="dash-card__head">
+              <strong>Semáforo de cumplimiento</strong>
+            </div>
+            <ul class="semaphore">
+              <li><span class="dot dot--red"></span> Personas sobre 46 h <span class="num">2</span></li>
+              <li><span class="dot dot--amber"></span> Turnos sin cobertura <span class="num">3</span></li>
+              <li><span class="dot dot--amber"></span> Marcajes incompletos <span class="num">2</span></li>
+              <li><span class="dot dot--green"></span> Jornadas en orden <span class="num">121</span></li>
+            </ul>
+            <span class="dash-card__link">Ver reporte <Icon name="arrow-right" size={14} /></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .panel-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 28px;
+    flex-wrap: wrap;
+    margin-bottom: clamp(26px, 4vh, 44px);
+  }
+
+  .panel-head__copy p {
+    margin-top: 16px;
+  }
+
+  .dashboard {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-raise);
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 232px 1fr;
+  }
+
+  /* Sidebar ---------------------------------------------------------- */
+
+  .dash-side {
+    background: var(--ink-night);
+    color: var(--bg);
+    padding: 22px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  .dash-brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding-inline: 8px;
+  }
+
+  .dash-brand__text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.25;
+  }
+
+  .dash-brand__text strong {
+    font-size: 1.05rem;
+    font-weight: 800;
+  }
+
+  .dash-brand__text span {
+    font-size: 0.8rem;
+    color: var(--cream-soft);
+  }
+
+  .dash-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .dash-nav__item {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 9px 12px;
+    border-radius: 12px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--cream-soft);
+  }
+
+  .dash-nav__item--active {
+    background: color-mix(in srgb, var(--green) 18%, var(--ink));
+    color: var(--bg);
+  }
+
+  .dash-nav__item--bottom {
+    margin-top: auto;
+  }
+
+  .dash-badge {
+    margin-left: auto;
+    background: var(--green);
+    color: var(--ink);
+    font-size: 0.75rem;
+    font-weight: 800;
+    min-width: 21px;
+    height: 21px;
+    display: grid;
+    place-items: center;
+    border-radius: 999px;
+  }
+
+  .dash-callout {
+    background: color-mix(in srgb, var(--green) 12%, var(--ink));
+    border: 1px solid color-mix(in srgb, var(--green) 30%, transparent);
+    border-radius: 14px;
+    padding: 14px;
+    display: grid;
+    gap: 3px;
+  }
+
+  .dash-callout__year {
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: var(--green);
+  }
+
+  .dash-callout__hours {
+    font-weight: 800;
+  }
+
+  .dash-callout p {
+    font-size: 0.82rem;
+    color: var(--cream-soft);
+  }
+
+  .dash-callout__link {
+    margin-top: 6px;
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: var(--green);
+  }
+
+  /* Main -------------------------------------------------------------- */
+
+  .dash-main {
+    padding: clamp(18px, 2.6vw, 30px);
+    display: grid;
+    gap: 18px;
+    align-content: start;
+  }
+
+  .dash-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+
+  .dash-top__title strong {
+    font-size: 1.15rem;
+    font-weight: 800;
+  }
+
+  .dash-top__tools {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .dash-label {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink-soft);
+  }
+
+  .dash-search {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    border: 1.5px solid var(--line);
+    border-radius: 999px;
+    padding: 8px 15px;
+    font-size: 0.88rem;
+    color: var(--ink-soft);
+    min-width: 180px;
+  }
+
+  .dash-profile {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+  }
+
+  .dash-profile__avatar {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 999px;
+    background: var(--green-pale);
+    color: var(--green-text);
+    font-weight: 800;
+  }
+
+  .dash-profile__who {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.3;
+    font-size: 0.88rem;
+  }
+
+  .dash-profile__who small {
+    color: var(--ink-soft);
+    font-size: 0.78rem;
+  }
+
+  .dash-week {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+
+  .dash-week__range {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 4px;
+    font-weight: 800;
+    font-size: 0.92rem;
+  }
+
+  .dash-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--ink);
+    color: var(--bg);
+    padding: 9px 16px;
+    border-radius: 999px;
+    font-size: 0.88rem;
+    font-weight: 800;
+  }
+
+  .dash-metrics {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+  }
+
+  .metric {
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 16px;
+    display: grid;
+    gap: 4px;
+    align-content: start;
+  }
+
+  .metric__tile {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    background: var(--green-pale);
+    color: var(--green-text);
+    margin-bottom: 6px;
+  }
+
+  .metric__tile--alert {
+    background: #f9e3c2;
+    color: var(--amber);
+  }
+
+  .metric__label {
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--ink-soft);
+  }
+
+  .metric__value {
+    font-size: 1.85rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  .metric__value small {
+    font-size: 1rem;
+    color: var(--ink-soft);
+    font-weight: 700;
+  }
+
+  .metric__note {
+    color: var(--ink-soft);
+    font-size: 0.78rem;
+  }
+
+  .dash-analytics {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 14px;
+  }
+
+  .dash-card {
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 18px;
+  }
+
+  .dash-card__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+
+  .dash-card__head strong {
+    font-size: 0.95rem;
+    font-weight: 800;
+  }
+
+  .dash-card__head .muted {
+    font-size: 0.8rem;
+  }
+
+  .bars {
+    display: flex;
+    align-items: flex-end;
+    gap: clamp(10px, 2.2vw, 22px);
+    height: 128px;
+    padding-top: 6px;
+  }
+
+  .bar-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    height: 100%;
+    justify-content: flex-end;
+  }
+
+  .bar-col small {
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: var(--ink-soft);
+  }
+
+  .bar {
+    width: min(30px, 70%);
+    height: calc(var(--h) * 1%);
+    background: var(--green-pale);
+    border-radius: 7px 7px 3px 3px;
+  }
+
+  .bar--sel {
+    background: var(--green);
+  }
+
+  .semaphore {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+  }
+
+  .semaphore li {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+
+  .semaphore .num {
+    margin-left: auto;
+    font-weight: 800;
+    color: var(--ink-soft);
+  }
+
+  .dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 999px;
+    flex: none;
+  }
+
+  .dot--green { background: var(--green); }
+  .dot--amber { background: #e5a52c; }
+  .dot--red { background: var(--red); }
+
+  .dash-card__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 16px;
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: var(--green-text);
+  }
+
+  /* Responsive -------------------------------------------------------- */
+
+  @media (max-width: 1060px) {
+    .dash-metrics {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .dash-analytics {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 880px) {
+    .dashboard {
+      grid-template-columns: 1fr;
+    }
+
+    .dash-side {
+      display: none;
+    }
+
+    .dash-search {
+      display: none;
+    }
+  }
+</style>

@@ -1,0 +1,108 @@
+---
+/**
+ * Vertical slide indicator (right edge). Visible from 1000px up.
+ */
+const slides = [
+  { id: "inicio", label: "Inicio" },
+  { id: "politica", label: "Política 2027" },
+  { id: "mecanismo", label: "Cómo funciona" },
+  { id: "panel", label: "El panel" },
+  { id: "modulos", label: "Módulos" },
+  { id: "demo", label: "Solicitar demo" },
+];
+---
+
+<nav class="dots" aria-label="Secciones de la página">
+  {
+    slides.map((s, i) => (
+      <a class="dots__dot" href={`#${s.id}`} aria-label={`Ir a ${s.label}`} data-slide={s.id}>
+        <span class="dots__pip" aria-hidden="true" />
+        <span class="dots__label">{s.label}</span>
+      </a>
+    ))
+  }
+</nav>
+
+<style>
+  .dots {
+    position: fixed;
+    right: 22px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 40;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .dots__dot {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    text-decoration: none;
+    padding: 3px;
+  }
+
+  .dots__pip {
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    background: var(--line-strong);
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+
+  .dots__label {
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: var(--ink-soft);
+    opacity: 0;
+    transform: translateX(6px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    white-space: nowrap;
+  }
+
+  .dots__dot:hover .dots__label,
+  .dots__dot--active .dots__label {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .dots__dot--active .dots__pip {
+    background: var(--green);
+    transform: scale(1.35);
+  }
+
+  @media (max-width: 1000px) {
+    .dots {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  const links = Array.from(
+    document.querySelectorAll<HTMLAnchorElement>(".dots__dot"),
+  );
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          for (const link of links) {
+            link.classList.toggle(
+              "dots__dot--active",
+              link.dataset.slide === entry.target.id,
+            );
+          }
+        }
+      }
+    },
+    { rootMargin: "-45% 0px -45% 0px" },
+  );
+
+  for (const link of links) {
+    const target = document.getElementById(link.dataset.slide ?? "");
+    if (target) observer.observe(target);
+  }
+</script>

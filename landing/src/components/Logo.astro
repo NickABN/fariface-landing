@@ -1,0 +1,54 @@
+---
+interface Props {
+  /** Render the wordmark next to the mark */
+  wordmark?: boolean;
+  /** Visual size of the mark in px */
+  size?: number;
+  /** Color theme: "brand" (default) for light surfaces, "light" for dark ones */
+  theme?: "brand" | "light";
+}
+
+const { wordmark = true, size = 38, theme = "brand" } = Astro.props;
+const fari = theme === "brand" ? "var(--ink)" : "var(--bg)";
+const face = theme === "brand" ? "var(--green-text)" : "var(--green)";
+---
+
+<svg
+  width={size}
+  height={size}
+  viewBox="0 0 64 64"
+  role="img"
+  aria-label="Fariface"
+>
+  <rect x="2" y="2" width="60" height="60" rx="17" fill="var(--green)"></rect>
+  <!-- overhanging loop -->
+  <path
+    d="M 17 14 C 20 4, 42 2, 46 12"
+    fill="none"
+    stroke="var(--ink)"
+    stroke-width="6"
+    stroke-linecap="round"></path>
+  <!-- clock corner -->
+  <circle cx="47" cy="16" r="9.5" fill="#fff" stroke="var(--ink)" stroke-width="2.5"></circle>
+  <path
+    d="M 47 12 v 4.5 h 3.5"
+    fill="none"
+    stroke="var(--ink)"
+    stroke-width="2.6"
+    stroke-linecap="round"></path>
+  <!-- eyes -->
+  <circle cx="25" cy="35" r="4.2" fill="var(--ink)"></circle>
+  <circle cx="41" cy="35" r="4.2" fill="var(--ink)"></circle>
+  <!-- smile -->
+  <path
+    d="M 23 48 Q 33 57 43 48"
+    fill="none"
+    stroke="var(--ink)"
+    stroke-width="5.4"
+    stroke-linecap="round"></path>
+</svg>
+{wordmark && (
+  <span class="wordmark">
+    <span style={`color:${fari}`}>Fari</span><span style={`color:${face}`}>Face</span>
+  </span>
+)}

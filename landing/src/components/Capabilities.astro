@@ -1,0 +1,129 @@
+---
+import Icon from "./Icon.astro";
+
+const modules = [
+  {
+    icon: "calendar-check",
+    name: "Asistencias",
+    line: "Quién entró, quién faltó y quién llegó tarde, con rostro y hora exactas.",
+  },
+  {
+    icon: "shifts",
+    name: "Turnos",
+    line: "Define los horarios de tu equipo y detecta cuando alguien queda sin cobertura.",
+  },
+  {
+    icon: "clock-plus",
+    name: "Tiempo extra",
+    line: "Las horas extra se acumulan solas y a la vista, antes del cierre de nómina.",
+  },
+  {
+    icon: "alert",
+    name: "Incidencias",
+    line: "Retardos, ausencias y marcajes incompletos, marcados y explicados.",
+  },
+  {
+    icon: "chart",
+    name: "Reportes",
+    line: "Reportes de jornada listos para descargar y compartir con contabilidad o auditoría.",
+  },
+] as const;
+---
+
+<section id="modulos" class="slide" aria-label="Módulos de Fariface">
+  <div class="wrap modules">
+    <div class="modules__intro">
+      <h2 class="h-section">Del rostro al reporte, sin capturas manuales.</h2>
+      <p class="lead muted">
+        Cada marcaje facial alimenta automáticamente los módulos que tu operación
+        necesita para cumplir:
+      </p>
+      <a class="modules__link" href="#panel">
+        Ver el panel en acción
+        <Icon name="arrow-right" size={17} />
+      </a>
+    </div>
+
+    <ul class="modules__list" role="list">
+      {
+        modules.map((m) => (
+          <li class="module">
+            <span class="icon-tile">
+              <Icon name={m.icon} />
+            </span>
+            <div class="module__text">
+              <h3>{m.name}</h3>
+              <p class="muted">{m.line}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .modules {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: clamp(40px, 7vw, 96px);
+    align-items: center;
+  }
+
+  .modules__intro .lead {
+    margin-top: 20px;
+  }
+
+  .modules__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 34px;
+    font-weight: 800;
+    text-decoration: none;
+    color: var(--green-text);
+  }
+
+  .modules__link:hover {
+    color: var(--ink);
+  }
+
+  .modules__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .module {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    padding-block: 20px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .module:first-child {
+    padding-top: 0;
+  }
+
+  .module:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .module__text h3 {
+    font-size: 1.2rem;
+    margin-bottom: 5px;
+  }
+
+  .module__text p {
+    font-size: 0.98rem;
+  }
+
+  @media (max-width: 900px) {
+    .modules {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+  }
+</style>

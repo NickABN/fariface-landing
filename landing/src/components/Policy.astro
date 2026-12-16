@@ -1,0 +1,134 @@
+---
+import Icon from "./Icon.astro";
+---
+
+<section id="politica" class="slide slide--dark" aria-label="Política México 2027">
+  <div class="wrap policy">
+    <div class="policy__copy">
+      <h2 class="h-section">
+        México 2027: la jornada de tu equipo debe quedar registrada.
+      </h2>
+      <p class="lead policy__sub">
+        La nueva política laboral exigirá registros digitales de las jornadas de
+        trabajo: tu empresa deberá demostrar, con evidencia, a qué hora entra y
+        sale cada colaborador. El control manual deja de ser suficiente respaldo.
+      </p>
+      <p class="policy__close">
+        Con la jornada digitalizada, tu respaldo ante una revisión es el registro,
+        no la memoria.
+      </p>
+    </div>
+
+    <aside class="policy__stat" aria-label="Cambio de límite semanal">
+      <div class="stat-card">
+        <span class="stat-card__label">Límite semanal de horas</span>
+        <span class="stat-card__value num">
+          48&nbsp;h <Icon name="arrow-right" size={30} /> 46&nbsp;h
+        </span>
+        <p class="stat-card__note">
+          El límite baja a partir del 1 de enero de 2027. Cada hora de más se
+          vuelve un riesgo que el registro digital debe poder explicar.
+        </p>
+      </div>
+      <div class="stat-card stat-card--quiet">
+        <span class="stat-card__label">Lo que la política pide</span>
+        <ul class="stat-card__list">
+          <li><Icon name="check" size={18} /> Registro digital de la jornada</li>
+          <li><Icon name="check" size={18} /> Evidencia de entradas y salidas</li>
+          <li><Icon name="check" size={18} /> Control de horas extra y turnos</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<style>
+  .policy {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: clamp(36px, 6vw, 80px);
+    align-items: center;
+  }
+
+  .policy__sub {
+    color: var(--cream-soft);
+    margin-top: 24px;
+  }
+
+  .policy__close {
+    margin-top: 28px;
+    padding-top: 24px;
+    border-top: 1px solid color-mix(in srgb, var(--bg) 22%, transparent);
+    font-weight: 800;
+    font-size: 1.15rem;
+    max-width: 26em;
+  }
+
+  .policy__stat {
+    display: grid;
+    gap: 18px;
+  }
+
+  .stat-card {
+    background: color-mix(in srgb, var(--bg) 7%, var(--ink));
+    border: 1px solid color-mix(in srgb, var(--bg) 16%, transparent);
+    border-radius: var(--radius-lg);
+    padding: 26px 28px;
+  }
+
+  .stat-card--quiet {
+    background: transparent;
+  }
+
+  .stat-card__label {
+    display: block;
+    font-size: 0.88rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--cream-soft);
+  }
+
+  .stat-card__value {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 12px;
+    font-size: clamp(1.9rem, 2.6vw, 2.5rem);
+    font-weight: 800;
+    color: var(--green);
+    letter-spacing: -0.02em;
+  }
+
+  .stat-card__note {
+    margin-top: 14px;
+    color: var(--cream-soft);
+    font-size: 0.98rem;
+  }
+
+  .stat-card__list {
+    list-style: none;
+    margin: 14px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 12px;
+  }
+
+  .stat-card__list li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 700;
+  }
+
+  .stat-card__list svg {
+    color: var(--green);
+    flex: none;
+  }
+
+  @media (max-width: 900px) {
+    .policy {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
