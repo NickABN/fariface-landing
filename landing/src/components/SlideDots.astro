@@ -73,6 +73,18 @@ const slides = [
     transform: scale(1.35);
   }
 
+  .dots--on-dark .dots__pip {
+    background: color-mix(in srgb, var(--bg) 45%, transparent);
+  }
+
+  .dots--on-dark .dots__label {
+    color: var(--bg);
+  }
+
+  .dots--on-dark .dots__dot--active .dots__pip {
+    background: var(--green);
+  }
+
   @media (max-width: 1000px) {
     .dots {
       display: none;
@@ -81,6 +93,7 @@ const slides = [
 </style>
 
 <script>
+  const nav = document.querySelector<HTMLElement>(".dots");
   const links = Array.from(
     document.querySelectorAll<HTMLAnchorElement>(".dots__dot"),
   );
@@ -89,6 +102,8 @@ const slides = [
     (entries) => {
       for (const entry of entries) {
         if (entry.isIntersecting) {
+          const onDark = entry.target.classList.contains("slide--dark");
+          nav?.classList.toggle("dots--on-dark", onDark);
           for (const link of links) {
             link.classList.toggle(
               "dots__dot--active",

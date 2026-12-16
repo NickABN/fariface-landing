@@ -103,7 +103,6 @@ body {
 :focus-visible {
   outline: 2.5px solid var(--ink);
   outline-offset: 3px;
-  border-radius: 4px;
 }
 
 h1,
@@ -252,7 +251,7 @@ svg {
   place-items: center;
   width: 46px;
   height: 46px;
-  border-radius: 14px;
+  border-radius: var(--radius-md);
   background: var(--green-pale);
   color: var(--green-text);
   flex: none;
@@ -275,13 +274,22 @@ svg {
 .field input,
 .field select {
   width: 100%;
-  padding: 13px 16px;
+  padding: 14px 16px;
   border-radius: var(--radius-md);
   border: 1.5px solid var(--line-strong);
-  background: var(--card);
+  background: var(--bg);
   color: var(--ink);
   font-family: var(--font);
   font-size: 1rem;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease,
+    background 0.15s ease;
+}
+
+.field input:hover,
+.field select:hover {
+  border-color: var(--ink);
 }
 
 .field input::placeholder {
@@ -290,8 +298,55 @@ svg {
 
 .field input:focus-visible,
 .field select:focus-visible {
-  outline: 2.5px solid var(--green-text);
-  outline-offset: 2px;
+  outline: none;
+  border-color: var(--green);
+  box-shadow: 0 0 0 4px var(--green-pale);
+  background: var(--card);
+}
+
+.field select {
+  appearance: none;
+  cursor: pointer;
+  padding-right: 44px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23157a2e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  background-size: 16px;
+}
+
+.field input:invalid:not(:placeholder-shown),
+.field select:invalid {
+  border-color: var(--red);
+}
+
+.field input:invalid:not(:placeholder-shown):focus-visible,
+.field select:invalid:focus-visible {
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--red) 18%, var(--bg));
+}
+
+/* Browser surfaces ---------------------------------------------------- */
+
+html {
+  color-scheme: light;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--ink) 35%, transparent) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--ink) 35%, transparent);
+  border-radius: 999px;
+  border: 3px solid var(--bg);
 }
 
 /* Visually hidden ---------------------------------------------------- */

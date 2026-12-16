@@ -1,63 +1,17 @@
 ---
 interface Props {
-  /** Render the wordmark next to the mark */
-  wordmark?: boolean;
-  /** Visual size of the mark in px */
+  /** "mark" = logo only; "lockup" = logo + wordmark (real identity artwork) */
+  variant?: "mark" | "lockup";
+  /** Rendered height in px */
   size?: number;
-  /** Color theme: "brand" (default) for light surfaces, "light" for dark ones */
-  theme?: "brand" | "light";
 }
 
-const { wordmark = true, size = 38, theme = "brand" } = Astro.props;
-// Dark parts of the mark: forest green on light surfaces, cream on dark ones.
-const dark = theme === "brand" ? "#0b261c" : "var(--bg)";
-const fari = theme === "brand" ? "var(--ink)" : "var(--bg)";
+const { variant = "mark", size = 38 } = Astro.props;
+const src =
+  variant === "lockup"
+    ? "/assets/brand/logo-lockup.png"
+    : "/assets/brand/logo-mark.png";
+const width = variant === "lockup" ? Math.round((size * 542) / 123) : size;
 ---
 
-<svg
-  width={size}
-  height={size}
-  viewBox="0 0 64 64"
-  role="img"
-  aria-label="Fariface"
->
-  <!-- vivid green rounded-square face -->
-  <rect x="2" y="2" width="60" height="60" rx="17" fill="var(--green)"></rect>
-  <!-- bold F: left vertical leg + top bar, rounded joins -->
-  <rect x="7" y="7" width="9.5" height="50" rx="4.75" fill={dark}></rect>
-  <rect x="7" y="7" width="27" height="9.5" rx="4.75" fill={dark}></rect>
-  <!-- middle arm with curved inner descent framing the face -->
-  <path
-    d="M 16.5 27 h 8 a 5.5 5.5 0 0 1 5.5 5.5 v 6 a 4.5 4.5 0 0 1 -4.5 4.5 h -1 a 4.5 4.5 0 0 1 -4.5 -4.5 v -1.5 a 5.5 5.5 0 0 0 -3.5 -5.1 Z"
-    fill={dark}></path>
-  <!-- white rounded clock counter with small green hands -->
-  <rect x="40" y="8" width="17" height="17" rx="5.5" fill="#fff"></rect>
-  <path
-    d="M 48.5 13 v 4 h 3.4"
-    fill="none"
-    stroke="var(--green)"
-    stroke-width="2.6"
-    stroke-linecap="round"></path>
-  <!-- eyes and smile in the exposed green face -->
-  <circle cx="37" cy="43.5" r="3.9" fill={dark}></circle>
-  <circle cx="50" cy="43.5" r="3.9" fill={dark}></circle>
-  <path
-    d="M 35 52.5 Q 43.5 58.5 52 52.5"
-    fill="none"
-    stroke={dark}
-    stroke-width="5"
-    stroke-linecap="round"></path>
-</svg>
-{wordmark && (
-  <span class="wordmark">
-    <span style={`color:${fari}`}>Fari</span><span style="color:var(--green-text)">Face</span>
-  </span>
-)}
-
-<style>
-  .wordmark {
-    font-weight: 700;
-    font-size: 1.35rem;
-    letter-spacing: -0.01em;
-  }
-</style>
+<img src={src} width={width} height={size} alt="Fariface" />

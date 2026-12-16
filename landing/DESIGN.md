@@ -12,6 +12,8 @@ colors:
   cream-soft: "#CFDCCB"
   card-white: "#FFFFFF"
   alert-amber: "#C98A12"
+  amber-dot: "#E5A52C"
+  amber-pale: "#F9E3C2"
   alert-red: "#C0392B"
 typography:
   display:
@@ -30,17 +32,60 @@ typography:
     fontFamily: "Poppins, system-ui, sans-serif"
     fontSize: "1.25rem"
     fontWeight: 700
+  emphasis:
+    fontFamily: "Poppins, system-ui, sans-serif"
+    fontSize: "1.15rem"
+    fontWeight: 700
+  metric:
+    fontFamily: "Poppins, system-ui, sans-serif"
+    fontSize: "1.85rem"
+    fontWeight: 700
+    fontFeature: "tnum"
+  stat:
+    fontFamily: "Poppins, system-ui, sans-serif"
+    fontSize: "clamp(1.9rem, 2.6vw, 2.5rem)"
+    fontWeight: 700
+  index-num:
+    fontFamily: "Poppins, system-ui, sans-serif"
+    fontSize: "2.6rem"
+    fontWeight: 700
+  lead:
+    fontFamily: "Poppins, system-ui, sans-serif"
+    fontSize: "clamp(1.05rem, 1.4vw, 1.2rem)"
+    fontWeight: 400
   body:
     fontFamily: "Poppins, system-ui, sans-serif"
     fontSize: "17px"
     fontWeight: 400
     lineHeight: 1.6
+  body-sm:
+    fontFamily: "Poppins, system-ui, sans-serif"
+    fontSize: "1rem"
+    fontWeight: 400
+  label-strong:
+    fontFamily: "Poppins, system-ui, sans-serif"
+    fontSize: "0.95rem"
+    fontWeight: 700
+  text-sm:
+    fontFamily: "Poppins, system-ui, sans-serif"
+    fontSize: "0.92rem"
+    fontWeight: 700
   label:
     fontFamily: "Poppins, system-ui, sans-serif"
     fontSize: "0.88rem"
     fontWeight: 700
     letterSpacing: "0.08em"
+  caption:
+    fontFamily: "Poppins, system-ui, sans-serif"
+    fontSize: "0.78rem"
+    fontWeight: 700
+  dash-label:
+    fontFamily: "Poppins, system-ui, sans-serif"
+    fontSize: "0.7rem"
+    fontWeight: 700
+    letterSpacing: "0.1em"
 rounded:
+  xs: "8px"
   md: "12px"
   lg: "20px"
   xl: "26px"
@@ -99,7 +144,7 @@ Paleta de tres voces sobre crema: tinta responsable, acento que actúa, y estado
 - **Green Pale** (#D7EFD9): chips, icon-tiles, barras de gráfica no seleccionadas.
 - **Green Text** (#157A2E): verde con contraste legible (≥4.5:1) para texto en verde y "Face" del wordmark sobre crema.
 ### Secondary
-- **Alert Amber** (#C98A12) y **Alert Red** (#C0392B): exclusivos del semáforo de cumplimiento y estados de error.
+- **Alert Amber** (#C98A12), **Amber Dot** (#E5A52C) y **Amber Pale** (#F9E3C2): exclusivos del semáforo de cumplimiento (punto ámbar, ícono/tono y tile de alerta) y estados de error.
 ### Named Rules
 **The Green Earns Its Place Rule.** El verde vivo (#2CC44D) solo aparece donde el usuario puede tocar o donde hay datos activos: botones, íconos, la marca, el día seleccionado. Si un verde no responde a interacción ni señala un dato, no es vivid-green — es green-pale o green-text.
 
@@ -111,8 +156,16 @@ Paleta de tres voces sobre crema: tinta responsable, acento que actúa, y estado
 - **Display** (700, clamp 2.35–3.7rem, -0.02em, balanceado): H1 del hero, una sola vez por página.
 - **Headline** (700, clamp 1.9–2.8rem): H2 de cada slide.
 - **Title** (700, 1.2–1.25rem): H3 de pasos y módulos.
-- **Body** (400, 17px, 1.6): párrafos y leads, measure ≤34em.
-- **Label** (700, 0.7–0.92rem, uppercase, +0.08–0.1em): etiquetas de dashboard y pies de métrica.
+- **Emphasis** (700, 1.15rem): cierre de slide de política y título del header del dashboard.
+- **Metric** (700, 1.85rem, tabular): valores de tarjetas de métricas del dashboard.
+- **Stat** (700, clamp 1.9–2.5rem): cifras protagonistas de la slide de política (48 h → 46 h).
+- **Index-num** (700, 2.6rem, tinta al 18%): numerales fantasma de los pasos del mecanismo.
+- **Lead** (400, clamp 1.05–1.2rem): párrafos introductorios, measure ≤34em.
+- **Body** (400, 17px, 1.6): párrafos generales.
+- **Body-sm** (400, 1rem): inputs y selects.
+- **Label family** (700): label-strong 0.95rem (labels de formulario), text-sm 0.92rem (notas y hints), label 0.88rem con +0.08em (chips, captions), caption 0.78rem (dots, micro-labels del dashboard).
+- **Dash labels** (700, 0.7rem, uppercase, +0.1em): etiquetas de sección del dashboard ("OPERACIÓN SEMANAL", "SEMANA ACTUAL").
+- **Dash micro-copy** (700, 0.88rem): notas y labels internos del dashboard (fuentes unificadas en 0.88rem tras el fix batch).
 - **Numbers** (tabular-nums): toda cifra (horas, contadores, horas del reloj 08:59) usa números tabulares.
 
 ## Layout
@@ -126,7 +179,7 @@ Profundidad sobria: las tarjetas flotan apenas; la jerarquía la llevan el color
 El dashboard profundiza por composición (sidebar forest-night sobre main blanco), no por sombras apiladas.
 
 ## Shapes
-Radios generosos y coherentes: píldora (999px) para todo control y chip; 26px para tarjetas protagonistas (scan-card, formulario, dashboard); 20px tarjetas; 12–14px métricas, callouts e icon-tiles. El logo y el favicon usan rx 17/64 (≈26%) en su cara cuadrada. Los corners del escáner son trazos en L de 3px con radio 8px. Los hairlines (1px, tinta al 14%) separan; el borde fuerte (30%) delimita controles.
+Radios generosos y coherentes: píldora (999px) para todo control y chip; 26px para tarjetas protagonistas (scan-card, formulario, dashboard); 20px tarjetas; 12–14px métricas, callouts e icon-tiles; 8px (xs) para los corners del escáner y el redondeo de foco del brand link. El logo y el favicon usan rx 17/64 (≈26%) en su cara cuadrada. Los corners del escáner son trazos en L de 3px con radio 8px. Los hairlines (1px, tinta al 14%) separan; el borde fuerte (30%) delimita controles.
 
 ## Components
 **Buttons.** Píldora 999px, Poppins 700 1.05rem, padding 14px 26px, gap 10px con ícono de flecha. Primario: fondo vivid-green, texto forest-ink, sombra card; hover: bg green-hover + translateY(-2px) + sombra raise. Ghost: inset ring 2px (30% tinta) que se fortalece a tinta pura en hover; sobre dark usa crema.
