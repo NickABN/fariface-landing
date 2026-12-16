@@ -21,26 +21,46 @@ import Icon from "./Icon.astro";
     <form class="demo__form" novalidate>
       <div class="field">
         <label for="f-nombre">Nombre</label>
-        <input id="f-nombre" name="nombre" type="text" placeholder="Tu nombre" autocomplete="name" required />
+        <div class="field__control">
+          <span class="field__icon"><Icon name="user" size={19} /></span>
+          <input id="f-nombre" name="nombre" type="text" placeholder="Tu nombre" autocomplete="name" required />
+        </div>
       </div>
       <div class="field">
         <label for="f-empresa">Empresa</label>
-        <input id="f-empresa" name="empresa" type="text" placeholder="Nombre de tu empresa" autocomplete="organization" required />
+        <div class="field__control">
+          <span class="field__icon"><Icon name="building" size={19} /></span>
+          <input id="f-empresa" name="empresa" type="text" placeholder="Nombre de tu empresa" autocomplete="organization" required />
+        </div>
       </div>
       <div class="field">
         <label for="f-correo">Correo de trabajo</label>
-        <input id="f-correo" name="correo" type="email" placeholder="nombre@empresa.com" autocomplete="email" required />
+        <div class="field__control">
+          <span class="field__icon"><Icon name="mail" size={19} /></span>
+          <input id="f-correo" name="correo" type="email" placeholder="nombre@empresa.com" autocomplete="email" required />
+        </div>
       </div>
-      <div class="field">
-        <label for="f-equipo">¿Cuántos colaboradores?</label>
-        <select id="f-equipo" name="equipo" required>
-          <option value="" selected disabled>Selecciona un rango</option>
-          <option value="1-20">1 a 20</option>
-          <option value="21-100">21 a 100</option>
-          <option value="101-500">101 a 500</option>
-          <option value="500+">Más de 500</option>
-        </select>
-      </div>
+      <fieldset class="field field--segmented">
+        <legend>¿Cuántos colaboradores?</legend>
+        <div class="segmented" role="radiogroup" aria-label="Número de colaboradores">
+          <label class="segmented__option">
+            <input type="radio" name="equipo" value="1-20" required />
+            <span>1 a 20</span>
+          </label>
+          <label class="segmented__option">
+            <input type="radio" name="equipo" value="21-100" />
+            <span>21 a 100</span>
+          </label>
+          <label class="segmented__option">
+            <input type="radio" name="equipo" value="101-500" />
+            <span>101 a 500</span>
+          </label>
+          <label class="segmented__option">
+            <input type="radio" name="equipo" value="500+" />
+            <span>Más de 500</span>
+          </label>
+        </div>
+      </fieldset>
       <button class="btn btn--primary demo__submit" type="submit">
         Agendar demo
         <Icon name="arrow-right" size={19} />
@@ -119,11 +139,6 @@ import Icon from "./Icon.astro";
   .demo__note {
     font-size: 0.88rem;
     text-align: center;
-  }
-
-  .field input:invalid:not(:placeholder-shown),
-  .field select:invalid {
-    border-color: var(--red);
   }
 
   .demo__success {

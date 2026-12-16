@@ -264,31 +264,50 @@ svg {
 
 /* Form -------------------------------------------------------------- */
 
-.field label {
+.field label,
+.field legend {
   display: block;
   font-size: 0.95rem;
   font-weight: 700;
   margin-bottom: 6px;
 }
 
-.field input,
-.field select {
+.field fieldset,
+.field--segmented {
+  border: none;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.field__control {
+  position: relative;
+}
+
+.field__icon {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--green-text);
+  pointer-events: none;
+}
+
+.field input {
   width: 100%;
-  padding: 14px 16px;
+  padding: 14px 16px 14px 48px;
   border-radius: var(--radius-md);
   border: 1.5px solid var(--line-strong);
-  background: var(--bg);
+  background: var(--card);
   color: var(--ink);
   font-family: var(--font);
   font-size: 1rem;
   transition:
     border-color 0.15s ease,
-    box-shadow 0.15s ease,
-    background 0.15s ease;
+    box-shadow 0.15s ease;
 }
 
-.field input:hover,
-.field select:hover {
+.field input:hover {
   border-color: var(--ink);
 }
 
@@ -296,32 +315,73 @@ svg {
   color: color-mix(in srgb, var(--ink) 45%, var(--bg));
 }
 
-.field input:focus-visible,
-.field select:focus-visible {
+.field input:focus-visible {
   outline: none;
   border-color: var(--green);
   box-shadow: 0 0 0 4px var(--green-pale);
-  background: var(--card);
 }
 
-.field select {
-  appearance: none;
-  cursor: pointer;
-  padding-right: 44px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23157a2e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 16px center;
-  background-size: 16px;
-}
-
-.field input:invalid:not(:placeholder-shown),
-.field select:invalid {
+.field input:invalid:not(:placeholder-shown) {
   border-color: var(--red);
 }
 
-.field input:invalid:not(:placeholder-shown):focus-visible,
-.field select:invalid:focus-visible {
+.field input:invalid:not(:placeholder-shown):focus-visible {
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--red) 18%, var(--bg));
+}
+
+/* Segmented radio pills (¿cuántos colaboradores?) */
+
+.segmented {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.segmented__option {
+  position: relative;
+  display: block;
+  cursor: pointer;
+}
+
+.segmented__option input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.segmented__option span {
+  display: grid;
+  place-items: center;
+  padding: 12px 8px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--line-strong);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 0.98rem;
+  font-weight: 700;
+  transition:
+    border-color 0.15s ease,
+    background 0.15s ease,
+    transform 0.15s ease;
+}
+
+.segmented__option:hover span {
+  border-color: var(--ink);
+}
+
+.segmented__option input:checked + span {
+  background: var(--green);
+  border-color: var(--green);
+  color: var(--ink);
+  transform: translateY(-1px);
+}
+
+.segmented__option input:focus-visible + span {
+  outline: 2.5px solid var(--ink);
+  outline-offset: 2px;
 }
 
 /* Browser surfaces ---------------------------------------------------- */
