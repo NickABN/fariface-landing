@@ -49,8 +49,11 @@ import Icon from "./Icon.astro";
 
       <div class="demo__success" hidden>
         <span class="demo__success__icon"><Icon name="check" size={22} /></span>
-        <h3>¡Listo! Recibimos tu solicitud.</h3>
-        <p class="muted">Te contactaremos para coordinar tu demo. Gracias por tu interés.</p>
+        <h3>¡Gracias por tu interés!</h3>
+        <p class="muted">
+          Esta versión del sitio es una demostración: el formulario aún no envía
+          la solicitud. Conecta tu correo o CRM antes de publicar.
+        </p>
       </div>
     </form>
   </div>
@@ -88,7 +91,7 @@ import Icon from "./Icon.astro";
     display: flex;
     align-items: center;
     gap: 13px;
-    font-weight: 800;
+    font-weight: 700;
   }
 
   .demo__points svg {

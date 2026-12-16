@@ -39,12 +39,12 @@ Constraints: no testimonials, pricing, benchmarks, or client logos exist — non
 
 ## Brand Commitments
 
-Name: Fariface. Visual identity sheet and home-page mockup exist at `docs/identidad-grafica.jpeg` and `docs/home-page.jpeg` (paths relative to this project root). The home-page mockup is the approved composition reference for the landing build. Programmatically extracted palette (to be verified against the mockup by an image-capable reader): cream background `#F0F0E0`, very dark green `#102010`, emerald accent `#30C050`. Voice: professional Spanish for a Mexican B2B audience. [Voice inferred.]
+Name: Fariface. Visual identity sheet at `docs/identidad-grafica.jpeg` is the brand authority (palette, mark, wordmark, typography); `docs/home-page.jpeg` is the authenticated product dashboard, used as demonstration reference for the landing's panel recreation. [Correction 2026-12-15: the dashboard mockup was first mislabeled "approved composition reference" for the landing; no landing comp exists — the landing's composition is original, built inside the established brand world.] Programmatically extracted palette (verified against the mockup by an image-capable reader): cream background `#F7F5EC`, very dark green `#10251B`, emerald accent `#2FC64A`. Voice: professional Spanish for a Mexican B2B audience. [Voice inferred.]
 
 ## Evidence on Hand
 
-- `docs/identidad-grafica.jpeg` — brand identity reference
-- `docs/home-page.jpeg` — approved home-page mockup (comp reference)
+- `docs/identidad-grafica.jpeg` — brand identity reference (mark, wordmark, typography, palette)
+- `docs/home-page.jpeg` — authenticated product dashboard, demonstration reference (not a landing comp)
 - The 2027 Mexican digital workday policy context, as described by the product owner
 - Absences (not to be fabricated): client logos, testimonials, case studies, metrics, pricing
 
