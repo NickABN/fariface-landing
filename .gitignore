@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+.astro/
+
+# OS
+.DS_Store
+
+# Impeccable runtime artifacts (keep PRODUCT.md, DESIGN.md, configs, surfaces)
+.impeccable/review/
+.impeccable/mocks/
+.impeccable/build/
+.impeccable/reference/
+.impeccable/live/
+.impeccable/critique/ignore.md
+
+# Installed agent skill (reinstall with: npx impeccable install --providers=opencode --scope=project)
+.opencode/
